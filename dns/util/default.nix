@@ -21,7 +21,7 @@ let
   writeCharacterString = s:
     if stringLength s <= 255
     then ''"${s}"''
-    else concatMapStringsSep " " (x: ''"${x}"'') (splitInGroupsOf 255 s);
+    else "( " + concatMapStringsSep " " (x: ''"${x}"'') (splitInGroupsOf 255 s) + " )";
 
   # : str -> str, with length 4 (zeros are padded to the left)
   align4Bytes = lib.fixedWidthString 4 "0";
